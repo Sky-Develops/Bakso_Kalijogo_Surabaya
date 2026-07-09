@@ -1,0 +1,36 @@
+spring:
+  datasource:
+    # URL menggunakan connection pooler Supabase (host default untuk IPv4 pooler di port 6543)
+    url: jdbc:postgresql://aws-0-ap-southeast-1.pooler.supabase.com:6543/postgres?sslmode=require
+    username: postgres.niisiuinkyceljcvujtl
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate # Pastikan struktur database diurus oleh Flyway
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    url: ${spring.datasource.url}
+    user: ${spring.datasource.username}
+    password: ${spring.datasource.password}
+    locations: classpath:db/migration
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID:}
+            client-secret: ${GOOGLE_CLIENT_SECRET:}
+
+# JWT Configuration
+app:
+  jwt:
+    secret: ${JWT_SECRET:thisIsAVeryLongSecretKeyForBaksoKalijogoPOSSystem2026!}
+    expiration-ms: 900000         # 15 minutes
+    refresh-expiration-ms: 604800000  # 7 days

@@ -1,0 +1,27 @@
+# Local Development Configuration (H2 In-Memory Database)
+spring:
+  datasource:
+    url: jdbc:h2:mem:baksodb
+    username: sa
+    password: password
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  flyway:
+    enabled: true
+
+# JWT Configuration
+app:
+  jwt:
+    secret: thisIsAVeryLongSecretKeyForBaksoKalijogoPOSSystem2026LocalDev!
+    expiration-ms: 900000         # 15 minutes
+    refresh-expiration-ms: 604800000  # 7 days
